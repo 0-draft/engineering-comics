@@ -7,10 +7,10 @@
     "since": "2006",
     "status": "active",
     "latest": {
-      "date": "2026-11-13",
-      "url": "https://xkcd.com/3324/"
+      "date": "2026-12-11",
+      "url": "https://xkcd.com/3336/"
     },
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "translated",
     "terms": {
       "kind": "cc",
@@ -52,7 +52,7 @@
       "date": "2025-01-30",
       "url": "https://turnoff.us/geek/git-submodules/"
     },
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "translated",
     "terms": {
       "kind": "cc",
@@ -82,7 +82,7 @@
     "url": "https://comic.browserling.com/",
     "creator": "Browserling",
     "status": "irregular",
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "translated",
     "terms": {
       "kind": "cc",
@@ -106,7 +106,7 @@
       "date": "2026-01-29",
       "url": "https://bonkersworld.net/"
     },
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "translated",
     "terms": {
       "kind": "translation-permitted",
@@ -132,7 +132,7 @@
       "ja": "匿名"
     },
     "status": "ended",
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "translated",
     "terms": {
       "kind": "cc",
@@ -154,10 +154,10 @@
     "since": "2002",
     "status": "active",
     "latest": {
-      "date": "2026-11-14",
-      "url": "https://www.smbc-comics.com/comic/field"
+      "date": "2026-12-13",
+      "url": "https://www.smbc-comics.com/comic/clearing"
     },
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "translated",
     "terms": {
       "kind": "permission-granted",
@@ -195,10 +195,10 @@
     "creator": "Corey Mohler",
     "status": "active",
     "latest": {
-      "date": "2026-11-09",
-      "url": "https://existentialcomics.com/comic/680"
+      "date": "2026-12-07",
+      "url": "https://existentialcomics.com/comic/684"
     },
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "linked",
     "terms": {
       "kind": "none-stated",
@@ -246,7 +246,7 @@
       "date": "2025-04-10",
       "url": "https://www.monkeyuser.com/2025/button/"
     },
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "linked",
     "terms": {
       "kind": "reserved",
@@ -292,10 +292,10 @@
     "since": "2004",
     "status": "active",
     "latest": {
-      "date": "2026-11-13",
-      "url": "https://thedailywtf.com/articles/the-artist-formerly-known-as"
+      "date": "2026-12-11",
+      "url": "https://thedailywtf.com/articles/it-s-beginning-to-look-a-lot-like-a-wtf"
     },
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "linked",
     "terms": {
       "kind": "reserved",
@@ -344,7 +344,7 @@
       "date": "2024-08-27",
       "url": "https://www.commitstrip.com/en/2024/08/27/hello-world/"
     },
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "linked",
     "terms": {
       "kind": "noncommercial-use",
@@ -386,7 +386,7 @@
     "creator": "Matthew Inman",
     "since": "2009",
     "status": "irregular",
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "linked",
     "terms": {
       "kind": "reserved",
@@ -420,7 +420,7 @@
     "creator": "Jorge Cham",
     "since": "1997",
     "status": "dormant",
-    "checked": "2026-11-15",
+    "checked": "2026-12-14",
     "tier": "translated",
     "terms": {
       "kind": "permission-granted",
