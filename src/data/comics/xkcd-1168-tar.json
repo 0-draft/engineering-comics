@@ -1,0 +1,109 @@
+{
+  "slug": "xkcd-1168-tar",
+  "series": "xkcd",
+  "number": 1168,
+  "title": "tar",
+  "titleJa": "tar",
+  "published": "2013-02-01",
+  "url": "https://xkcd.com/1168/",
+  "imageSource": "https://imgs.xkcd.com/comics/tar_2x.png",
+  "author": "Randall Munroe",
+  "license": "CC-BY-NC-2.5",
+  "image": {
+    "file": "xkcd-1168-tar.png",
+    "width": 1425,
+    "height": 458,
+    "displayWidth": 950
+  },
+  "titleText": {
+    "en": "I don't know what's worse--the fact that after 15 years of using tar I still can't keep the flags straight, or that after 15 years of technological advancement I'm still mucking with tar flags that were 15 years old when I started.",
+    "ja": "どっちがひどいのか分からない。tar を 15 年使ってもまだフラグを覚えられないことか、技術が 15 年進歩したのに、使い始めた時点ですでに 15 年前のものだった tar のフラグをいまだにいじっていることか。"
+  },
+  "takeaway": {
+    "en": "Keep the two or three commands you always forget, with their flags, in a note or a shell alias. Nobody is expected to remember them, so stop paying for it every time.",
+    "ja": "毎回忘れるコマンドは、フラグごとメモかシェルのエイリアスに残しておく。誰も覚えていないものを、そのたびに思い出す手間を払い続けなくていい。"
+  },
+  "note": {
+    "en": "Rob is called over because he uses Unix, reads the prompt, and the third panel is silence. tar's flags (x, c, z, v, f, and which comes first) are the classic example of a command people use for years and still look up. The hover text adds the second half: the flags were already old when the author started.",
+    "ja": "Unix を使っているからと呼ばれた Rob が画面を読み、三コマ目は無言になる。tar のフラグ (x、c、z、v、f、そしてどれを先に書くか) は、何年使っても調べ直すコマンドの代表格。ホバーテキストがもう半分のオチで、そのフラグは作者が使い始めた時点ですでに古かった。"
+  },
+  "related": [
+    {
+      "label": {
+        "en": "Hammurabi: Lindy effect",
+        "ja": "Hammurabi: リンディ効果"
+      },
+      "url": "https://kanywst.github.io/hammurabi/laws/lindy-effect/",
+      "urlJa": "https://kanywst.github.io/hammurabi/ja/laws/lindy-effect/"
+    }
+  ],
+  "regions": [
+    {
+      "box": [20, 24, 72, 32],
+      "en": "ROB!",
+      "ja": "Rob!",
+      "size": 24
+    },
+    {
+      "box": [18, 76, 210, 34],
+      "en": "YOU USE UNIX!",
+      "ja": "Unix 使ってるよね!",
+      "size": 25,
+      "keep": ["Unix"]
+    },
+    {
+      "box": [116, 166, 184, 38],
+      "en": "COME QUICK!",
+      "ja": "早く来て!",
+      "size": 28
+    },
+    {
+      "box": [368, 6, 330, 142],
+      "en": "TO DISARM THE BOMB,\nSIMPLY ENTER A VALID\ntar COMMAND ON YOUR\nFIRST TRY. NO GOOGLING.",
+      "ja": "爆弾を解除するには、\n正しい tar コマンドを\n一発で入力すること。\nググるのは禁止。",
+      "size": 27,
+      "lineHeight": 1.25,
+      "keep": ["tar"],
+      "fill": "#000000",
+      "color": "#ffffff"
+    },
+    {
+      "box": [368, 150, 134, 38],
+      "en": "YOU HAVE",
+      "ja": "制限時間は",
+      "size": 25,
+      "align": "right",
+      "fill": "#000000",
+      "color": "#ffffff"
+    },
+    {
+      "box": [509, 156, 58, 26],
+      "en": "TEN",
+      "ja": "10",
+      "size": 20,
+      "align": "center",
+      "lineHeight": 1.2,
+      "weight": 700
+    },
+    {
+      "box": [576, 150, 124, 38],
+      "en": "SECONDS.",
+      "ja": "秒。",
+      "size": 27,
+      "fill": "#000000",
+      "color": "#ffffff"
+    },
+    {
+      "box": [1101, 73, 108, 34],
+      "en": "...ROB?",
+      "ja": "…Rob?",
+      "size": 25
+    },
+    {
+      "box": [1193, 162, 204, 36],
+      "en": "I'M SO SORRY.",
+      "ja": "本当にごめん。",
+      "size": 26
+    }
+  ]
+}
