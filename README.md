@@ -1,13 +1,13 @@
 <img src="./docs/banner.png" alt="wtfe² — WTF, Engineer? An xkcd strip shown in the original and with Japanese lettering side by side" width="100%" />
 
-**Comics about the strange job of building software, read in English and Japanese.** Strips whose license allows adaptation or translation get Japanese lettering drawn into the art; the rest are retold in our own words. Every page leads with what to take away from it. The ² is for the two languages.
+**Comics about the strange job of building software, read in English and Japanese.** Strips whose license allows adaptation or translation get Japanese lettering drawn into the art; the rest are retold in our own words. Every page says what to take away from it. The ² is for the two languages.
 
-[![site](https://img.shields.io/badge/read-the%20comics-c9352a?style=for-the-badge&labelColor=17150f)](https://0-draft.github.io/engineering-comics/)
-[![日本語](https://img.shields.io/badge/日本語版-読む-c9352a?style=for-the-badge&labelColor=17150f)](https://0-draft.github.io/engineering-comics/ja/)
-[![comics](https://img.shields.io/badge/lettered-41%20strips-ffd94a?style=for-the-badge&labelColor=17150f)](https://0-draft.github.io/engineering-comics/#translated)
-[![explained](https://img.shields.io/badge/explained-9%20strips-ffd94a?style=for-the-badge&labelColor=17150f)](https://0-draft.github.io/engineering-comics/#explained)
-[![CI](https://img.shields.io/github/actions/workflow/status/0-draft/engineering-comics/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=17150f)](https://github.com/0-draft/engineering-comics/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/code-MIT-5c5f64?style=for-the-badge&labelColor=17150f)](./LICENSE)
+[![site](https://img.shields.io/badge/read-the%20comics-00628f?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/)
+[![日本語](https://img.shields.io/badge/日本語版-読む-00628f?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/ja/)
+[![comics](https://img.shields.io/badge/lettered-41%20strips-8ccfec?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/#translated)
+[![explained](https://img.shields.io/badge/explained-9%20strips-8ccfec?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/#explained)
+[![CI](https://img.shields.io/github/actions/workflow/status/0-draft/engineering-comics/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=000000)](https://github.com/0-draft/engineering-comics/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/code-MIT-5c5f64?style=for-the-badge&labelColor=000000)](./LICENSE)
 
 **English** • [日本語](./README.ja.md)
 
@@ -24,7 +24,7 @@ Most "funny programming comics" lists are a wall of links, and the good strips s
 Every comic page has:
 
 - the strip, in the original on the English page and lettered in Japanese on the Japanese page, with a switch to compare;
-- a takeaway at the top: what to do differently on Monday;
+- a takeaway next to the strip: what to do differently on Monday;
 - a short note on why it lands, and links into [Hammurabi](https://kanywst.github.io/hammurabi/) when a strip is an engineering law in disguise;
 - a full transcript in both languages, and xkcd's hover text translated;
 - the credit line the license asks for: original, author, image source and license.

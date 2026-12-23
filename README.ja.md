@@ -1,13 +1,13 @@
 <img src="./docs/banner.png" alt="wtfe² — WTF, Engineer? xkcd の作品を原文と日本語版で並べたもの" width="100%" />
 
-**ソフトウェアを作るという奇妙な仕事を描いた漫画を、英語と日本語で読むサイト。** ライセンスが改変か翻訳を認めている作品は、絵の中の描き文字を日本語に差し替える。それ以外の作品は、自分たちの言葉で筋書きを書いて解説する。どのページも、先頭に「ここから学べること」を置く。名前の ² は二か国語の意味。
+**ソフトウェアを作るという奇妙な仕事を描いた漫画を、英語と日本語で読むサイト。** ライセンスが改変か翻訳を認めている作品は、絵の中の描き文字を日本語に差し替える。それ以外の作品は、自分たちの言葉で筋書きを書いて解説する。どのページにも「ここから学べること」を添える。名前の ² は二か国語の意味。
 
-[![site](https://img.shields.io/badge/read-the%20comics-c9352a?style=for-the-badge&labelColor=17150f)](https://0-draft.github.io/engineering-comics/)
-[![日本語](https://img.shields.io/badge/日本語版-読む-c9352a?style=for-the-badge&labelColor=17150f)](https://0-draft.github.io/engineering-comics/ja/)
-[![comics](https://img.shields.io/badge/lettered-39%20strips-ffd94a?style=for-the-badge&labelColor=17150f)](https://0-draft.github.io/engineering-comics/ja/#translated)
-[![explained](https://img.shields.io/badge/explained-9%20strips-ffd94a?style=for-the-badge&labelColor=17150f)](https://0-draft.github.io/engineering-comics/ja/#explained)
-[![CI](https://img.shields.io/github/actions/workflow/status/0-draft/engineering-comics/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=17150f)](https://github.com/0-draft/engineering-comics/actions/workflows/ci.yml)
-[![license](https://img.shields.io/badge/code-MIT-5c5f64?style=for-the-badge&labelColor=17150f)](./LICENSE)
+[![site](https://img.shields.io/badge/read-the%20comics-00628f?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/)
+[![日本語](https://img.shields.io/badge/日本語版-読む-00628f?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/ja/)
+[![comics](https://img.shields.io/badge/lettered-39%20strips-8ccfec?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/ja/#translated)
+[![explained](https://img.shields.io/badge/explained-9%20strips-8ccfec?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/ja/#explained)
+[![CI](https://img.shields.io/github/actions/workflow/status/0-draft/engineering-comics/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=000000)](https://github.com/0-draft/engineering-comics/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/code-MIT-5c5f64?style=for-the-badge&labelColor=000000)](./LICENSE)
 
 [English](./README.md) • **日本語**
 
@@ -24,7 +24,7 @@
 各作品のページに載せているもの:
 
 - 作品そのもの。英語版のページでは原画、日本語版のページでは日本語の描き文字で、スイッチで見比べられる
-- 先頭に「ここから学べること」。明日から何を変えるか
+- 作品のすぐそばに「ここから学べること」。明日から何を変えるか
 - どこが刺さるかの短い解説。作品が実はエンジニアリングの法則を描いている場合は [Hammurabi](https://kanywst.github.io/hammurabi/ja/) へのリンク
 - 英日両方の書き起こしと、xkcd のホバーテキストの翻訳
 - ライセンスが求めるクレジット (原作、作者、画像の出典、ライセンス)
