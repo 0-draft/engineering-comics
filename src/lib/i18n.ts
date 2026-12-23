@@ -37,7 +37,7 @@ export const ui = {
     switchTo: "日本語",
     translated: "Lettered in Japanese",
     translatedLede:
-      "Strips whose terms allow adaptation or translation. Each page shows the original; the Japanese edition swaps the lettering on a cleaned copy of the art.",
+      "Strips whose license or creator allows adaptation or translation. Each page shows the original; the Japanese edition swaps the lettering on a cleaned copy of the art.",
     sites: "Sites",
     sitesLede:
       "Places worth following. The ones whose license allows adaptation are lettered here; the others do not allow it, so their strips stay on their own sites and are explained here in our own words.",
@@ -106,7 +106,7 @@ export const ui = {
     switchTo: "English",
     translated: "日本語版",
     translatedLede:
-      "利用条件が改変か翻訳を認めている作品。描き文字を消した原画の上に日本語を載せている。各ページで原文にも切り替えられる。",
+      "ライセンスか作者が改変や翻訳を認めている作品。描き文字を消した原画の上に日本語を載せている。各ページで原文にも切り替えられる。",
     sites: "漫画サイト",
     sitesLede:
       "追いかける価値のあるサイト。ライセンスが改変を認めているものはここで日本語にしている。残りは改変を認めていないので、作品は元のサイトに置いたまま、ここでは自分たちの言葉で解説している。",
