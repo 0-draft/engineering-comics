@@ -4,7 +4,7 @@
 
 [![site](https://img.shields.io/badge/read-the%20comics-00628f?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/)
 [![日本語](https://img.shields.io/badge/日本語版-読む-00628f?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/ja/)
-[![comics](https://img.shields.io/badge/lettered-39%20strips-8ccfec?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/ja/#translated)
+[![comics](https://img.shields.io/badge/lettered-41%20strips-8ccfec?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/ja/#translated)
 [![explained](https://img.shields.io/badge/explained-9%20strips-8ccfec?style=for-the-badge&labelColor=000000)](https://0-draft.github.io/engineering-comics/ja/#explained)
 [![CI](https://img.shields.io/github/actions/workflow/status/0-draft/engineering-comics/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=000000)](https://github.com/0-draft/engineering-comics/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/code-MIT-5c5f64?style=for-the-badge&labelColor=000000)](./LICENSE)
