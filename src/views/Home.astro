@@ -27,6 +27,7 @@ const linked = sites.filter((s) => s.tier === "linked");
     <div class="lead__words">
       <h1 id="lead-title">{t.tagline}</h1>
       <p>{t.description}</p>
+      <p class="lead__name quiet">{t.nameNote}</p>
     </div>
     <div class="lead__strip" style={`max-width:${lead.image.displayWidth}px`}>
       <Swap comic={lead} lang={lang} alt={ja ? `漫画「${lead.titleJa}」` : `Comic: ${lead.title}`} />
@@ -92,6 +93,9 @@ const linked = sites.filter((s) => s.tier === "linked");
   }
   .lead__words p {
     margin: 0;
+  }
+  .lead__words .lead__name {
+    margin-top: 0.9rem;
   }
   .lead__credit {
     margin: 0.75rem 0 0;
