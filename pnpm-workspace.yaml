@@ -7,3 +7,5 @@ overrides:
   re2js: ^2.8.7
   # css-what comes from astro via svgo and css-select, which ask for ^7; the fix for GHSA-9j36-46c5-8qff and two related advisories is 8.1.0.
   css-what: ^8.1.0
+  # domutils comes from the same css-select, which asks for an older major; the fix for GHSA-67qx-9g9r-35qr and five related advisories is 4.1.0.
+  domutils: ^4.1.0
