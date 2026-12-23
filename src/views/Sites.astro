@@ -17,15 +17,12 @@ const groups = [
 
 <Base lang={lang} path="sites/" title={t.sites} description={t.sitesLede}>
   <div class="wrap">
-    <h1 class="page-title">{t.sites}</h1>
-    <p class="prose lede">{t.sitesLede}</p>
+    <h1>{t.sites}</h1>
+    <p class="lede">{t.sitesLede}</p>
     {
       groups.map((g) => (
         <section class="group" aria-labelledby={`g-${g.id}`}>
-          <div class="section-head">
-            <h2 id={`g-${g.id}`}>{g.label}</h2>
-            <span class="badge mono">{g.items.length}</span>
-          </div>
+          <h2 id={`g-${g.id}`}>{g.label}</h2>
           <div class="sites">
             {g.items.map((s) => (
               <SiteCard site={s} lang={lang} />
@@ -38,19 +35,19 @@ const groups = [
 </Base>
 
 <style>
-  .page-title {
-    font-size: clamp(1.9rem, 5vw, 2.8rem);
-  }
   .lede {
-    color: var(--ink-2);
-    margin: 0 0 2rem;
+    max-width: var(--measure);
+    margin: 0;
   }
-  .group + .group {
-    margin-top: 3rem;
+  .group {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .group > h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+    margin-bottom: 1.5rem;
   }
   .sites {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    gap: clamp(1.25rem, 3vw, 1.75rem);
+    gap: clamp(3rem, 6vw, 4.5rem);
   }
 </style>

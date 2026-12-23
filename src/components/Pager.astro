@@ -1,0 +1,107 @@
+---
+import { href, type Lang, ui } from "../lib/i18n.ts";
+
+interface Item {
+  slug: string;
+  title: string;
+  titleJa: string;
+}
+interface Props {
+  lang: Lang;
+  /** Path segment the items live under. */
+  base: "comics" | "explained";
+  items: Item[];
+  current: string;
+  label: string;
+}
+const { lang, base, items, current, label } = Astro.props;
+const t = ui[lang];
+const i = items.findIndex((x) => x.slug === current);
+const prev = items[i - 1];
+const next = items[i + 1];
+const name = (x: Item) => (lang === "ja" ? x.titleJa : x.title);
+const others = items.filter((x) => x.slug !== current).map((x) => href(lang, `${base}/${x.slug}/`));
+// Works without script as a fixed jump; the script below picks a new one on each visit.
+const jump = others[(i * 7 + 3) % others.length]!;
+---
+
+<nav class="pager" aria-label={label}>
+  {
+    prev && (
+      <a class="pager__prev" href={href(lang, `${base}/${prev.slug}/`)} rel="prev">
+        <span class="pager__dir">{t.prev}</span>
+        <span class="pager__title">{name(prev)}</span>
+      </a>
+    )
+  }
+  <a class="pager__random" href={jump} data-random={JSON.stringify(others)}>{t.random}</a>
+  {
+    next && (
+      <a class="pager__next" href={href(lang, `${base}/${next.slug}/`)} rel="next">
+        <span class="pager__dir">{t.next}</span>
+        <span class="pager__title">{name(next)}</span>
+      </a>
+    )
+  }
+</nav>
+
+<script>
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-random]")) {
+    const urls: string[] = JSON.parse(a.dataset.random ?? "[]");
+    const url = urls[Math.floor(Math.random() * urls.length)];
+    if (url) a.href = url;
+  }
+</script>
+
+<style>
+  .pager {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "prev random next";
+    align-items: end;
+    gap: 1rem 1.5rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: 1.15rem;
+  }
+  .pager__prev,
+  .pager__next {
+    text-decoration: none;
+  }
+  .pager__random,
+  .pager__title {
+    text-decoration: underline;
+    text-decoration-color: var(--pencil);
+    text-decoration-thickness: 3px;
+  }
+  .pager__prev {
+    grid-area: prev;
+    justify-self: start;
+  }
+  .pager__random {
+    grid-area: random;
+  }
+  .pager__next {
+    grid-area: next;
+    justify-self: end;
+    text-align: right;
+  }
+  .pager__dir {
+    display: block;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  @media (max-width: 560px) {
+    .pager {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: "prev next" "random random";
+      align-items: start;
+    }
+    .pager__random {
+      justify-self: center;
+    }
+  }
+</style>

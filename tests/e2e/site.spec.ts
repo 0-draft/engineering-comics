@@ -73,6 +73,31 @@ test("the toggle swaps the Japanese lettering for the original", async ({ page }
   await expect(original).toBeHidden();
 });
 
+test("the home page opens on a strip that switches languages in place", async ({ page }) => {
+  await page.goto("");
+  const original = page.locator(".lead .art--original");
+  const lettering = page.locator(".lead .lettering");
+  await expect(original).toBeVisible();
+  await expect(lettering).toBeHidden();
+  await page.getByLabel("Show it lettered in Japanese").check();
+  await expect(original).toBeHidden();
+  await expect(lettering).toBeVisible();
+
+  await page.goto("ja/");
+  await expect(original).toBeHidden();
+  await expect(lettering).toBeVisible();
+  await page.getByLabel("原文の描き文字を表示").check();
+  await expect(original).toBeVisible();
+});
+
+test("the random link leads to another strip in the same language", async ({ page }) => {
+  const start = "ja/comics/xkcd-303-compiling/";
+  await page.goto(start);
+  await page.getByRole("link", { name: "ランダム" }).click();
+  await expect(page).toHaveURL(/\/ja\/comics\/[^/]+\/$/);
+  await expect(page).not.toHaveURL(new RegExp(`${start}$`));
+});
+
 for (const slug of comics) {
   test(`Japanese lettering of ${slug} stays inside its boxes`, async ({ page }) => {
     await page.goto(`ja/comics/${slug}/`);

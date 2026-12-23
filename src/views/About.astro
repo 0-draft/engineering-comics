@@ -11,7 +11,7 @@ const repo = "https://github.com/0-draft/engineering-comics";
 ---
 
 <Base lang={lang} path="about/" title={t.aboutTitle}>
-  <article class="wrap prose about">
+  <article class="wrap about">
     <h1>{t.aboutTitle}</h1>
     {
       lang === "en" ? (
@@ -89,11 +89,10 @@ const repo = "https://github.com/0-draft/engineering-comics";
 </Base>
 
 <style>
-  .about h1 {
-    font-size: clamp(1.9rem, 5vw, 2.8rem);
+  .about > :global(*) {
+    max-width: var(--measure);
   }
   .about h2 {
-    font-size: 1.25rem;
-    margin-top: 2rem;
+    margin-top: 2.5rem;
   }
 </style>

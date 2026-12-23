@@ -1,0 +1,76 @@
+---
+// A strip that switches between the original and the Japanese lettering, with no
+// script: one checkbox, and both versions already on the page.
+import type { Comic } from "../data/schema.ts";
+import { type Lang, ui } from "../lib/i18n.ts";
+import ComicStage from "./ComicStage.astro";
+
+interface Props {
+  comic: Comic;
+  /** Language of the page. English pages open on the original, Japanese ones on the lettering. */
+  lang: Lang;
+  alt: string;
+}
+const { comic, lang, alt } = Astro.props;
+const t = ui[lang];
+---
+
+<div class:list={["swap", `swap--${lang}`]}>
+  <input type="checkbox" id="swap-lettering" class="swap__input" />
+  <label for="swap-lettering" class="swap__label">{lang === "ja" ? t.showOriginal : t.showJapanese}</label>
+  <div class="swap__stage">
+    <ComicStage comic={comic} lang="ja" withOriginal alt={alt} eager />
+  </div>
+</div>
+
+<style>
+  .swap {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.5rem 0.6rem;
+  }
+  .swap__input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--pencil-ink);
+    cursor: pointer;
+  }
+  .swap__label {
+    justify-self: start;
+    padding-block: 0.2rem;
+    cursor: pointer;
+    font-family: var(--font-hand);
+    font-weight: 600;
+    color: var(--pencil-ink);
+  }
+  .swap__stage {
+    grid-column: 1 / -1;
+  }
+  .swap--ja .swap__input:checked ~ .swap__stage :global(.art--original),
+  .swap--en .swap__input:not(:checked) ~ .swap__stage :global(.art--original) {
+    visibility: visible;
+  }
+  .swap--ja .swap__input:checked ~ .swap__stage :global(.art--main),
+  .swap--ja .swap__input:checked ~ .swap__stage :global(.lettering),
+  .swap--en .swap__input:not(:checked) ~ .swap__stage :global(.art--main),
+  .swap--en .swap__input:not(:checked) ~ .swap__stage :global(.lettering) {
+    visibility: hidden;
+  }
+  /* Reaching for the switch pencils in the boxes it is about to re-letter. */
+  .swap:has(.swap__input:focus-visible) :global([data-region]) {
+    visibility: visible;
+    outline: 2px solid #8ccfec;
+  }
+  @media (hover: hover) {
+    .swap:has(.swap__input:hover, .swap__label:hover) :global([data-region]) {
+      outline: 2px solid #8ccfec;
+      visibility: visible;
+    }
+  }
+  .swap--ja .swap__input:checked ~ .swap__stage :global(.l__t),
+  .swap--en .swap__input:not(:checked) ~ .swap__stage :global(.l__t) {
+    visibility: hidden;
+  }
+</style>
