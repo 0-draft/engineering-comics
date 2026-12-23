@@ -29,6 +29,7 @@ export const ui = {
   en: {
     siteName: "wtfe²",
     tagline: "WTF, Engineer?",
+    nameNote: "wtfe² for short. The ² is for the two languages every page is written in.",
     description:
       "Comics about the strange job of building software, collected from the web. The openly licensed ones are lettered in Japanese; the rest are explained in our own words, each with what to take away from it.",
     navComics: "Comics",
@@ -98,6 +99,7 @@ export const ui = {
   ja: {
     siteName: "wtfe²",
     tagline: "WTF, Engineer?",
+    nameNote: "略して wtfe²。² は、どのページも英語と日本語の二つで書いているという意味。",
     description:
       "ソフトウェアを作るという奇妙な仕事を描いた漫画を、Web から集めて紹介する。改変が許されているものは描き文字を日本語に差し替え、それ以外は自分たちの言葉で解説し、そこから学べることを添える。",
     navComics: "作品",
