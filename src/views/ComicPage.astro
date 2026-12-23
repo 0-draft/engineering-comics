@@ -1,5 +1,7 @@
 ---
 import ComicStage from "../components/ComicStage.astro";
+import Pager from "../components/Pager.astro";
+import Swap from "../components/Swap.astro";
 import Takeaway from "../components/Takeaway.astro";
 import { type Comic, inLang } from "../data/schema.ts";
 import Base from "../layouts/Base.astro";
@@ -16,14 +18,14 @@ const ja = lang === "ja";
 const site = siteFor(comic.series);
 const license = licenseOf(comic);
 const title = ja ? comic.titleJa : comic.title;
-const idx = comics.findIndex((c) => c.slug === comic.slug);
-const prev = idx > 0 ? comics[idx - 1] : undefined;
-const next = idx < comics.length - 1 ? comics[idx + 1] : undefined;
 const alt = ja
   ? `漫画「${comic.titleJa}」(${comicLabel(comic)})。日本語の描き文字に差し替えたもの。書き起こしは下にある。`
   : `Comic: ${comic.title} (${comicLabel(comic)}). Transcript below.`;
 const path = `comics/${comic.slug}/`;
-const frameStyle = `max-width: min(100%, calc(${comic.image.displayWidth}px + 2 * clamp(6px, 1.4vw, 14px) + 5px))`;
+const width = comic.image.displayWidth;
+// Strips drawn as a wide row take the full page, with the notes underneath; the rest
+// leave room for the notes beside them.
+const wide = width > 780;
 // Whole sentences from the note, enough for a useful meta description (a sentence
 // ends at "。", or at "." followed by a space or the end, so "10.17" or "xkcd.com" stay intact).
 const sentences = comic.note[lang].match(/.+?(?:\.(?=\s|$)|。|$)/gu) ?? [comic.note[lang]];
@@ -36,83 +38,58 @@ description = description.trim();
 ---
 
 <Base lang={lang} path={path} title={title} description={description} image={asset(`thumbs/${comic.slug}.webp`)}>
-  <article class="wrap comic">
+  <article class:list={["wrap", "comic", { "comic--wide": wide }]} style={`--strip:${width}px`}>
     <header class="comic__head">
-      <p class="kicker"><a href={href(lang, `sites/#${site.id}`)}>{comicLabel(comic)}</a></p>
-      <h1 class="comic__title">{title}</h1>
-      {
-        ja && (
-          <p class="comic__orig">
-            {t.originalTitle}: <span lang="en">{comic.title}</span>
-          </p>
-        )
-      }
-      <p class="comic__meta">
+      <h1>{title}</h1>
+      <p class="comic__meta quiet">
+        <a href={href(lang, `sites/#${site.id}`)}>{comicLabel(comic)}</a>
+        {
+          ja && (
+            <span>
+              {t.originalTitle}: <span lang="en">{comic.title}</span>
+            </span>
+          )
+        }
         <span>
-          {t.by} {inLang(comic.author, lang)}
-        </span>
-        <span>
-          {t.published}:{" "}
           {comic.published ? <time datetime={comic.published}>{formatDate(comic.published, lang)}</time> : t.dateUnknown}
-        </span>
-        <span>
-          {t.license}: <a href={license.url}>{license.label}</a>
         </span>
       </p>
     </header>
 
     <figure class="comic__figure">
-      {
-        ja ? (
-          <div class="swap">
-            <input type="checkbox" id="show-original" class="swap__input" />
-            <label for="show-original" class="swap__label">
-              <span class="swap__track" aria-hidden="true" />
-              {t.showOriginal}
-            </label>
-            <div class="comic__frame panel" style={frameStyle}>
-              <ComicStage comic={comic} lang={lang} withOriginal alt={alt} eager />
+      {ja ? <Swap comic={comic} lang={lang} alt={alt} /> : <ComicStage comic={comic} lang={lang} alt={alt} eager />}
+      <figcaption>
+        <p class="comic__credit quiet">
+          <a href={comic.url} lang="en">{comic.title}</a>{" "}
+          © {inLang(comic.author, lang)}, <a href={site.url}>{site.name}</a>, <a href={license.url}>{license.label}</a>
+          {ja && <span class="comic__credit-line">{t.adaptedBy}</span>}
+          {site.creditLine && <strong class="comic__credit-line">{site.creditLine}</strong>}
+        </p>
+        {
+          comic.titleText && (
+            <div class="hover">
+              <p class="quiet">{t.hoverText}</p>
+              <p>{comic.titleText[lang]}</p>
+              {ja && (
+                <p class="quiet" lang="en">
+                  {comic.titleText.en}
+                </p>
+              )}
             </div>
-          </div>
-        ) : (
-          <div class="comic__frame panel" style={frameStyle}>
-            <ComicStage comic={comic} lang={lang} alt={alt} eager />
-          </div>
-        )
-      }
-      <p class="comic__credit">
-        <a href={comic.url} lang="en">
-          {comic.title}
-        </a>{" "}
-        © {inLang(comic.author, lang)} · <a href={site.url}>{site.name}</a> · <a href={license.url}>{license.label}</a>
-        {ja && <> · {t.adaptedBy}</>}
-        {site.creditLine && <span class="comic__credit-line">{site.creditLine}</span>}
-      </p>
-      {
-        comic.titleText && (
-          <figcaption class="hover">
-            <span class="kicker">{t.hoverText}</span>
-            <span class="hover__text">{comic.titleText[lang]}</span>
-            {ja && (
-              <span class="hover__orig" lang="en">
-                {comic.titleText.en}
-              </span>
-            )}
-          </figcaption>
-        )
-      }
+          )
+        }
+      </figcaption>
     </figure>
 
-    <Takeaway text={comic.takeaway} lang={lang} />
-
-    <div class="comic__body">
-      <section aria-labelledby="why" class="prose">
+    <div class="comic__notes">
+      <Takeaway text={comic.takeaway} lang={lang} />
+      <section aria-labelledby="why">
         <h2 id="why">{t.whyItLands}</h2>
         <p>{comic.note[lang]}</p>
         {
           comic.related.length > 0 && (
             <>
-              <h3 class="kicker">{t.related}</h3>
+              <h3>{t.related}</h3>
               <ul class="related">
                 {comic.related.map((r) => (
                   <li>
@@ -124,7 +101,13 @@ description = description.trim();
           )
         }
       </section>
+    </div>
 
+    <div class="comic__pager">
+      <Pager lang={lang} base="comics" items={comics} current={comic.slug} label={ja ? "前後の作品" : "More comics"} />
+    </div>
+
+    <div class="comic__reference">
       <section aria-labelledby="transcript" class="transcript">
         <h2 id="transcript">{t.transcript}</h2>
         <ol class="transcript__list">
@@ -147,7 +130,7 @@ description = description.trim();
         </ol>
       </section>
 
-      <section aria-labelledby="credits" class="credits prose">
+      <section aria-labelledby="credits" class="credits">
         <h2 id="credits">{t.credits}</h2>
         <dl>
           <div>
@@ -156,7 +139,7 @@ description = description.trim();
               <a href={comic.url} lang="en">
                 {comic.title}
               </a>{" "}
-              — {inLang(comic.author, lang)}, {site.name}
+              {inLang(comic.author, lang)}, {site.name}
             </dd>
           </div>
           {
@@ -164,7 +147,7 @@ description = description.trim();
               <div>
                 <dt>{t.creditFirst}</dt>
                 <dd>
-                  <span class="mono">{comic.formerUrl}</span> ({t.offline})
+                  {comic.formerUrl} ({t.offline})
                 </dd>
               </div>
             )
@@ -172,7 +155,7 @@ description = description.trim();
           <div>
             <dt>{t.creditImage}</dt>
             <dd>
-              <a href={comic.imageSource} class="mono">
+              <a href={comic.imageSource}>
                 {comic.imageSource.replace(/^https:\/\//, "")}
               </a>
             </dd>
@@ -187,185 +170,103 @@ description = description.trim();
         <p class="credits__note">{t.creditModified}</p>
       </section>
     </div>
-
-    <nav class="pager" aria-label={ja ? "前後の作品" : "More comics"}>
-      {
-        prev ? (
-          <a class="pager__prev" href={href(lang, `comics/${prev.slug}/`)} rel="prev">
-            <span class="kicker">← {t.prev}</span>
-            <span>{ja ? prev.titleJa : prev.title}</span>
-          </a>
-        ) : (
-          <span />
-        )
-      }
-      {
-        next && (
-          <a class="pager__next" href={href(lang, `comics/${next.slug}/`)} rel="next">
-            <span class="kicker">{t.next} →</span>
-            <span>{ja ? next.titleJa : next.title}</span>
-          </a>
-        )
-      }
-    </nav>
   </article>
 </Base>
 
 <style>
-  .comic__head {
-    margin-bottom: 1.5rem;
+  .comic {
+    display: grid;
+    grid-template-columns: minmax(0, var(--strip)) minmax(17rem, 26rem);
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    align-items: start;
   }
-  .comic__head .kicker {
+  .comic__head,
+  .comic__pager,
+  .comic__reference {
+    grid-column: 1 / -1;
+  }
+  .comic__head h1 {
     margin: 0;
-  }
-  .comic__head .kicker a {
-    text-decoration: none;
-  }
-  .comic__title {
-    font-size: clamp(1.7rem, 4.5vw, 2.6rem);
-    margin: 0.15rem 0 0.25rem;
-  }
-  .comic__orig {
-    margin: 0;
-    color: var(--ink-2);
   }
   .comic__meta {
-    margin: 0.5rem 0 0;
+    margin: 0.35rem 0 0;
     display: flex;
     flex-wrap: wrap;
     gap: 0.2rem 1.25rem;
-    font-size: 0.88rem;
-    color: var(--ink-2);
   }
   .comic__figure {
-    margin: 0 0 2.5rem;
-  }
-  .comic__frame {
-    padding: clamp(6px, 1.4vw, 14px);
-    background: #fff;
-  }
-  .comic__frame :global(.stage) {
-    max-width: 100%;
-  }
-  .swap {
-    display: grid;
-    gap: 0.75rem;
-  }
-  .swap__input {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-  }
-  .swap__label {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    cursor: pointer;
-    font-size: 0.92rem;
-    user-select: none;
-  }
-  .swap__track {
-    position: relative;
-    width: 2.6rem;
-    height: 1.4rem;
-    border: 2px solid var(--rule);
-    border-radius: 999px;
-    background: var(--card);
-    flex: none;
-  }
-  .swap__track::after {
-    content: "";
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: calc(1.4rem - 8px);
-    height: calc(1.4rem - 8px);
-    border-radius: 50%;
-    background: var(--ink);
-    transition: transform 120ms ease;
-  }
-  .swap__input:checked + .swap__label .swap__track {
-    background: var(--hl);
-  }
-  .swap__input:checked + .swap__label .swap__track::after {
-    transform: translateX(1.2rem);
-    background: #17150f;
-  }
-  .swap__input:focus-visible + .swap__label .swap__track {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-  }
-  .swap__input:checked ~ .comic__frame :global(.art--original) {
-    visibility: visible;
-  }
-  .swap__input:checked ~ .comic__frame :global(.art--main),
-  .swap__input:checked ~ .comic__frame :global(.lettering) {
-    visibility: hidden;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .swap__track::after {
-      transition: none;
-    }
-  }
-  .comic__credit-line {
-    display: block;
-    color: var(--ink);
-    font-weight: 700;
+    margin: 0;
+    min-width: 0;
   }
   .comic__credit {
     margin: 0.75rem 0 0;
-    font-size: 0.82rem;
-    color: var(--ink-2);
+  }
+  .comic__credit-line {
+    display: block;
   }
   .hover {
     margin-top: 1.25rem;
     max-width: var(--measure);
-    padding: 0.75rem 1rem;
-    border-left: 6px solid var(--hl);
-    background: var(--paper-2);
+  }
+  .hover p {
+    margin: 0;
+  }
+  .comic__notes {
     display: grid;
-    gap: 0.25rem;
+    gap: 2rem;
   }
-  .hover__orig {
-    font-size: 0.88rem;
-    color: var(--ink-2);
+  .comic__notes h3 {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
   }
-  .comic__body {
-    display: grid;
-    gap: 2.5rem;
-  }
-  .comic__body h2 {
-    font-size: 1.3rem;
+  .comic__notes p {
+    margin-block: 0;
   }
   .related {
-    margin: 0.25rem 0 0;
+    margin: 0;
     padding-left: 1.1rem;
+  }
+  .comic--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .comic--wide .comic__figure {
+    width: 100%;
+    max-width: var(--strip);
+  }
+  .comic--wide .comic__notes {
+    margin-top: 1rem;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+  }
+  .comic__reference {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    font-size: 0.9375rem;
   }
   .transcript__list {
     margin: 0;
-    padding-left: 1.6rem;
-    max-width: var(--measure);
+    padding-left: 1.75rem;
     display: grid;
     gap: 0.5rem;
   }
   .transcript__list li::marker {
-    font-family: var(--font-mono);
     color: var(--ink-2);
   }
-  .transcript__ja {
+  .transcript__ja,
+  .transcript__en {
     display: block;
   }
   .transcript__en {
-    display: block;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     color: var(--ink-2);
   }
   .credits dl {
-    margin: 0 0 0.75rem;
+    margin: 0 0 1rem;
     display: grid;
-    gap: 0.35rem;
+    gap: 0.5rem;
   }
   .credits dl div {
     display: grid;
@@ -381,29 +282,19 @@ description = description.trim();
     overflow-wrap: anywhere;
   }
   .credits__note {
-    font-size: 0.9rem;
+    margin: 0;
     color: var(--ink-2);
   }
-  .pager {
-    margin-top: 3rem;
-    padding-top: 1rem;
-    border-top: 2.5px solid var(--rule);
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-  .pager a {
-    display: grid;
-    text-decoration: none;
-    max-width: 45%;
-  }
-  .pager a:hover span:last-child {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-  }
-  .pager__next {
-    text-align: right;
-    margin-left: auto;
+  @media (max-width: 860px) {
+    .comic,
+    .comic--wide .comic__notes,
+    .comic__reference {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .comic__figure {
+      width: 100%;
+      max-width: var(--strip);
+    }
   }
   @media (max-width: 480px) {
     .credits dl div {

@@ -19,27 +19,24 @@ const here = [
     .filter((e) => e.site === site.id)
     .map((e) => ({ path: `explained/${e.slug}/`, title: lang === "ja" ? e.titleJa : e.title })),
 ];
-const statusClass = site.status === "active" ? "badge--hot" : site.status === "ended" ? "badge--quiet" : "";
 ---
 
-<article class="site panel" id={site.id}>
+<article class="site" id={site.id}>
   <header class="site__head">
     <H class="site__name"><a href={site.url}>{site.name}</a></H>
-    <p class="site__meta">
+    <p class="site__meta quiet">
       <span>{inLang(site.creator, lang)}</span>
-      {site.since && <span class="mono">{t.since} {site.since}</span>}
-    </p>
-    <p class="site__badges">
-      <span class:list={["badge", statusClass]}>{t.status[site.status]}</span>
-      <span class:list={["badge", { "badge--hot": site.tier === "translated" }]}>{t.tier[site.tier]}</span>
+      <span>{t.status[site.status]}</span>
+      {site.since && <span>{t.since} {site.since}</span>}
     </p>
   </header>
+  <div class="site__body">
   <p class="site__about">{site.about[lang]}</p>
 
   {
     site.picks.length > 0 && (
       <div class="site__picks">
-        <p class="kicker">{t.picks}</p>
+        <p class="quiet">{t.picks}</p>
         <ul>
           {site.picks.map((p) => {
             const ex = explainerFor(p.url);
@@ -51,7 +48,7 @@ const statusClass = site.status === "active" ? "badge--hot" : site.status === "e
                 <span class="site__why">{p.why[lang]}</span>
                 {ex && (
                   <a class="site__ex" href={href(lang, `explained/${ex.slug}/`)}>
-                    {t.readExplainer} →
+                    {t.readExplainer}
                   </a>
                 )}
               </li>
@@ -65,7 +62,7 @@ const statusClass = site.status === "active" ? "badge--hot" : site.status === "e
   {
     here.length > 0 && (
       <div class="site__picks">
-        <p class="kicker">{t.comicsHere}</p>
+        <p class="quiet">{t.comicsHere}</p>
         <ul class="site__here">
           {here.map((c) => (
             <li>
@@ -104,7 +101,7 @@ const statusClass = site.status === "active" ? "badge--hot" : site.status === "e
         <div>
           <dt>{t.feed}</dt>
           <dd>
-            <a href={site.feed} class="mono">
+            <a href={site.feed}>
               RSS
             </a>
           </dd>
@@ -112,81 +109,75 @@ const statusClass = site.status === "active" ? "badge--hot" : site.status === "e
       )
     }
   </dl>
+  </div>
 </article>
 
 <style>
   .site {
-    padding: 1rem 1.15rem 1.1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-  .site__head {
     display: grid;
-    gap: 0.2rem;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 0.75rem clamp(1.5rem, 4vw, 4rem);
+    scroll-margin-top: 1.5rem;
   }
   .site__name {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     margin: 0;
   }
   .site__name a {
-    text-decoration-color: var(--accent);
+    color: var(--ink);
+    text-decoration-color: var(--pencil);
+    text-decoration-thickness: 3px;
+  }
+  .site__name a:hover {
+    color: var(--pencil-ink);
   }
   .site__meta {
+    margin: 0.35rem 0 0;
+  }
+  .site__meta span {
+    display: block;
+  }
+  .site__body {
+    max-width: 46rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .site__about,
+  .site__picks p {
     margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.9rem;
-    font-size: 0.85rem;
-    color: var(--ink-2);
-  }
-  .site__badges {
-    margin: 0.2rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-  .site__about {
-    margin: 0;
-  }
-  .site__picks .kicker {
-    margin: 0 0 0.2rem;
   }
   .site__picks ul {
-    margin: 0;
-    padding-left: 1.1rem;
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
   }
   .site__picks li + li {
-    margin-top: 0.3rem;
-  }
-  .site__picks a {
-    font-weight: 700;
-  }
-  .site__ex {
-    display: inline-block;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--accent);
+    margin-top: 0.6rem;
   }
   .site__why {
     display: block;
-    font-size: 0.9rem;
-    color: var(--ink-2);
+  }
+  .site__picks .site__here {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.25rem;
+  }
+  .site__here li + li {
+    margin-top: 0;
   }
   .site__facts {
-    margin: auto 0 0;
-    padding-top: 0.6rem;
-    border-top: 1.5px dashed var(--ink-2);
+    margin: 0;
     display: grid;
     gap: 0.25rem;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
   }
   .site__facts div {
     display: grid;
     grid-template-columns: 8.5em 1fr;
     gap: 0.75rem;
   }
-  .site__facts dt {
+  .site__facts dt,
+  .site__facts q {
     color: var(--ink-2);
   }
   .site__facts dd {
@@ -196,8 +187,11 @@ const statusClass = site.status === "active" ? "badge--hot" : site.status === "e
   }
   .site__facts q {
     display: block;
-    color: var(--ink-2);
-    font-style: italic;
+  }
+  @media (max-width: 760px) {
+    .site {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   @media (max-width: 420px) {
     .site__facts div {

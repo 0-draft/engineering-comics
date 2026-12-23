@@ -1,9 +1,10 @@
 ---
 import ComicCard from "../components/ComicCard.astro";
 import ExplainerCard from "../components/ExplainerCard.astro";
+import Swap from "../components/Swap.astro";
 import { inLang } from "../data/schema.ts";
 import Base from "../layouts/Base.astro";
-import { comics, explainers, sites } from "../lib/data.ts";
+import { comics, explainers, licenseOf, sites } from "../lib/data.ts";
 import { href, type Lang, ui } from "../lib/i18n.ts";
 
 interface Props {
@@ -11,165 +12,168 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = ui[lang];
+const ja = lang === "ja";
+// The strip that opens the page: three short panels, readable at a glance in both languages.
+const lead = comics.find((c) => c.slug === "xkcd-927-standards")!;
+const license = licenseOf(lead);
+const groups = sites
+  .map((site) => ({ site, items: comics.filter((c) => c.series === site.id) }))
+  .filter((g) => g.items.length > 0);
 const linked = sites.filter((s) => s.tier === "linked");
 ---
 
 <Base lang={lang} path="">
-  <section class="wrap hero" aria-labelledby="hero-title">
-    <div class="hero__panel panel">
-      <p class="hero__caption">wtfe² · EN / JA</p>
-      <h1 id="hero-title" class="hero__bubble"><span>{t.tagline}</span></h1>
-      <p class="hero__lede">{t.description}</p>
+  <section class="wrap lead" aria-labelledby="lead-title">
+    <div class="lead__words">
+      <h1 id="lead-title">{t.tagline}</h1>
+      <p>{t.description}</p>
+    </div>
+    <div class="lead__strip" style={`max-width:${lead.image.displayWidth}px`}>
+      <Swap comic={lead} lang={lang} alt={ja ? `漫画「${lead.titleJa}」` : `Comic: ${lead.title}`} />
+      <p class="lead__credit quiet">
+        <a href={href(lang, `comics/${lead.slug}/`)}>{ja ? lead.titleJa : lead.title}</a>{" "}
+        © {inLang(lead.author, lang)}, <a href={lead.url}>xkcd</a>, <a href={license.url}>{license.label}</a>
+      </p>
     </div>
   </section>
 
   <section class="wrap block" aria-labelledby="translated">
-    <div class="section-head">
-      <h2 id="translated">{t.translated}</h2>
-      <span class="badge mono">{comics.length}</span>
-    </div>
-    <p class="prose lede">{t.translatedLede}</p>
-    <div class="grid">
-      {comics.map((c, i) => <ComicCard comic={c} lang={lang} eager={i < 3} />)}
-    </div>
+    <h2 id="translated">{t.translated}</h2>
+    <p class="block__lede">{t.translatedLede}</p>
+    {
+      groups.map(({ site, items }) => (
+        <section class="series" aria-labelledby={`series-${site.id}`}>
+          <header class="series__head">
+            <h3 id={`series-${site.id}`}>
+              <a href={href(lang, `sites/#${site.id}`)}>{site.name}</a>
+            </h3>
+            <p class="quiet">{inLang(site.creator, lang)}</p>
+          </header>
+          <div class="series__strips">
+            {items.map((c) => (
+              <ComicCard comic={c} lang={lang} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
   </section>
 
   <section class="wrap block" aria-labelledby="explained">
-    <div class="section-head">
-      <h2 id="explained">{t.explained}</h2>
-      <span class="badge mono">{explainers.length}</span>
-    </div>
-    <p class="prose lede">{t.explainedLede}</p>
-    <div class="grid">
+    <h2 id="explained">{t.explained}</h2>
+    <p class="block__lede">{t.explainedLede}</p>
+    <div class="retellings">
       {explainers.map((e) => <ExplainerCard e={e} lang={lang} />)}
     </div>
   </section>
 
   <section class="wrap block" aria-labelledby="sites">
-    <div class="section-head">
-      <h2 id="sites">{t.sites}</h2>
-      <a href={href(lang, "sites/")}>{t.seeSites}</a>
-    </div>
-    <p class="prose lede">{t.sitesLede}</p>
-    <ul class="spines">
+    <h2 id="sites">{t.sites}</h2>
+    <p class="block__lede">{t.sitesLede}</p>
+    <ul class="places">
       {
         linked.map((s) => (
-          <li class="spine">
-            <a href={href(lang, `sites/#${s.id}`)}>
-              <span class="spine__name">{s.name}</span>
-              <span class="spine__by">{inLang(s.creator, lang)}</span>
-            </a>
+          <li>
+            <a href={href(lang, `sites/#${s.id}`)}>{s.name}</a>
           </li>
         ))
       }
     </ul>
+    <p><a href={href(lang, "sites/")}>{t.seeSites}</a></p>
   </section>
 </Base>
 
 <style>
-  .hero {
-    margin-bottom: clamp(2rem, 5vw, 3.5rem);
-  }
-  .hero__panel {
-    position: relative;
-    padding: clamp(3.2rem, 7vw, 4.5rem) clamp(1.25rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 2.5rem);
-    background:
-      radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 1.6px) 0 0 / 11px
-        11px,
-      var(--card);
-  }
-  .hero__caption {
-    position: absolute;
-    top: -2.5px;
-    left: -2.5px;
-    margin: 0;
-    padding: 0.35rem 0.8rem;
-    background: var(--hl);
-    color: #17150f;
-    border: 2.5px solid var(--rule);
-    font-family: var(--font-mono);
-    font-size: 0.95rem;
-  }
-  .hero__bubble {
-    position: relative;
-    display: inline-block;
-    margin: 0 0 clamp(2.2rem, 5vw, 3rem);
-    padding: 0.35em 0.8em 0.4em;
-    font-family: var(--font-hand);
-    font-weight: 600;
-    font-size: clamp(2.4rem, 8.5vw, 5.6rem);
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    background: var(--card);
-    border: 3px solid var(--rule);
-    border-radius: 48% 52% 46% 54% / 60% 55% 45% 40%;
-  }
-  /* The tail: an ink triangle with a paper triangle inside it, overlapping the
-     balloon's border so the outline opens into the tail. */
-  .hero__bubble::before,
-  .hero__bubble::after {
-    content: "";
-    position: absolute;
-    clip-path: polygon(0 0, 100% 0, 8% 100%);
-  }
-  .hero__bubble::before {
-    top: calc(100% - 6px);
-    left: 30%;
-    width: 0.62em;
-    height: 0.55em;
-    background: var(--rule);
-  }
-  .hero__bubble::after {
-    top: calc(100% - 9px);
-    left: calc(30% + 4.5px);
-    width: calc(0.62em - 13px);
-    height: calc(0.55em - 6px);
-    background: var(--card);
-  }
-  .hero__lede {
-    max-width: 52ch;
-    margin: 0;
-    font-size: clamp(1rem, 2vw, 1.15rem);
-  }
-  .block {
-    margin-top: clamp(2.5rem, 6vw, 4rem);
-  }
-  .lede {
-    margin: 0 0 1.5rem;
-    color: var(--ink-2);
-  }
-  .grid {
+  .lead {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-    gap: clamp(1.25rem, 3vw, 2rem);
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 820px);
+    gap: 1.5rem clamp(2rem, 4vw, 4rem);
     align-items: start;
   }
-  .spines {
-    list-style: none;
+  .lead__words p {
     margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-    gap: 0.75rem;
   }
-  .spine a {
+  .lead__credit {
+    margin: 0.75rem 0 0;
+  }
+  .block {
+    margin-top: clamp(4rem, 9vw, 7rem);
+  }
+  .block > h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+    margin-bottom: 0.25em;
+  }
+  .block__lede {
+    max-width: var(--measure);
+    margin: 0 0 2.5rem;
+  }
+  .series {
     display: grid;
-    gap: 0.1rem;
-    height: 100%;
-    padding: 0.7rem 0.9rem;
-    border: 2px solid var(--rule);
-    border-left-width: 10px;
-    background: var(--card);
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 1rem clamp(1.5rem, 3vw, 3rem);
+  }
+  .series + .series {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .series__head {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+  .series__head h3 {
+    margin: 0;
+  }
+  .series__head h3 a {
+    color: var(--ink);
     text-decoration: none;
   }
-  .spine a:hover {
-    border-left-color: var(--accent);
+  .series__head h3 a:hover {
+    color: var(--pencil-ink);
   }
-  .spine__name {
-    font-weight: 700;
+  .series__head p {
+    margin: 0.2rem 0 0;
   }
-  .spine__by {
-    font-size: 0.82rem;
-    color: var(--ink-2);
+  .series__strips {
+    --row: 230px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 2.25rem 1.75rem;
+  }
+  .retellings {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 2.25rem clamp(2rem, 5vw, 5rem);
+  }
+  .places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 2rem;
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    font-family: var(--font-hand);
+    font-weight: 600;
+    font-size: 1.3rem;
+  }
+  @media (max-width: 960px) {
+    .lead {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lead__words p {
+      max-width: var(--measure);
+    }
+  }
+  @media (max-width: 760px) {
+    .series {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .series__head {
+      position: static;
+    }
+    .series__strips {
+      --row: 200px;
+      gap: 1.75rem 1rem;
+    }
   }
 </style>

@@ -37,7 +37,7 @@ export const ui = {
     switchTo: "日本語",
     translated: "Lettered in Japanese",
     translatedLede:
-      "Strips published under a Creative Commons license that allows adaptation. Each page shows the original; the Japanese edition swaps the lettering on a cleaned copy of the art.",
+      "Strips whose terms allow adaptation or translation. Each page shows the original; the Japanese edition swaps the lettering on a cleaned copy of the art.",
     sites: "Sites",
     sitesLede:
       "Places worth following. The ones whose license allows adaptation are lettered here; the others do not allow it, so their strips stay on their own sites and are explained here in our own words.",
@@ -62,6 +62,7 @@ export const ui = {
     transcript: "Transcript",
     original: "Original",
     showOriginal: "Show the original lettering",
+    showJapanese: "Show it lettered in Japanese",
     credits: "Credits",
     creditOriginal: "Original",
     creditImage: "Image file",
@@ -71,6 +72,7 @@ export const ui = {
     creditModified:
       "The English page shows the original image unmodified. The Japanese page shows an adaptation by wtfe²: the lettering was erased from the art and replaced with a Japanese translation. The adaptation is shared under the same license as the original.",
     prev: "Previous",
+    random: "Random",
     next: "Next",
     status: { active: "Active", irregular: "Irregular", dormant: "Quiet", ended: "Ended" },
     since: "since",
@@ -104,7 +106,7 @@ export const ui = {
     switchTo: "English",
     translated: "日本語版",
     translatedLede:
-      "改変を認める Creative Commons ライセンスで公開されている作品。描き文字を消した原画の上に日本語を載せている。各ページで原文にも切り替えられる。",
+      "利用条件が改変か翻訳を認めている作品。描き文字を消した原画の上に日本語を載せている。各ページで原文にも切り替えられる。",
     sites: "漫画サイト",
     sitesLede:
       "追いかける価値のあるサイト。ライセンスが改変を認めているものはここで日本語にしている。残りは改変を認めていないので、作品は元のサイトに置いたまま、ここでは自分たちの言葉で解説している。",
@@ -129,6 +131,7 @@ export const ui = {
     transcript: "書き起こし",
     original: "原文",
     showOriginal: "原文の描き文字を表示",
+    showJapanese: "日本語の描き文字を表示",
     credits: "クレジット",
     creditOriginal: "原作",
     creditImage: "画像ファイル",
@@ -138,6 +141,7 @@ export const ui = {
     creditModified:
       "英語版のページは原画をそのまま表示している。日本語版のページは wtfe² による翻案で、原画から描き文字を消し、日本語訳に差し替えている。翻案は原作と同じライセンスで公開する。",
     prev: "前へ",
+    random: "ランダム",
     next: "次へ",
     status: { active: "更新中", irregular: "不定期", dormant: "休止気味", ended: "終了" },
     since: "開始",
