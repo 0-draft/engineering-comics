@@ -1,8 +1,8 @@
 <img src="./docs/banner.png" alt="wtfe² — WTF, Engineer? xkcd の作品を原文と日本語版で並べたもの" width="100%" />
 
-# wtfe²
+# Engineering Comics (wtfe²)
 
-wtfe² は、ソフトウェア開発を描いた漫画を英語と日本語で読むサイト: <https://0-draft.github.io/engineering-comics/ja/>
+ソフトウェア開発を描いた漫画を英語と日本語で読むサイト。サイト上の名前は wtfe² (「WTF, Engineer?」の略): <https://0-draft.github.io/engineering-comics/ja/>
 
 [English](./README.md) | **日本語**
 
