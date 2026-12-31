@@ -1,8 +1,8 @@
 <img src="./docs/banner.png" alt="wtfe² — WTF, Engineer? An xkcd strip shown in the original and with Japanese lettering side by side" width="100%" />
 
-# wtfe²
+# Engineering Comics (wtfe²)
 
-wtfe² is a site of comics about building software, in English and Japanese: <https://0-draft.github.io/engineering-comics/>
+A site of comics about building software, in English and Japanese. On the site it is called wtfe², short for "WTF, Engineer?": <https://0-draft.github.io/engineering-comics/>
 
 **English** | [日本語](./README.ja.md)
 
